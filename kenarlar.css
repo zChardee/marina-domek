@@ -1,0 +1,55 @@
+/* İki kenar aynı resmin farklı bölümlerini gösterir. */
+@media (min-width: 1150px) {
+    html { background: #171419; --gece: url("gorseller/gece-orta.webp"); }
+    body:not(.site) {
+        --alan: 920px;
+        max-width: var(--alan);
+    }
+    body.secim:not(.site) { --alan: 1040px; }
+    body.kat-plani:not(.site) { --alan: 1050px; }
+    body.ana-sayfa {
+        --alan: min(81vw, 1220px);
+        --sayfa: min(92%, 1120px);
+        border-inline: 1px solid #95734f;
+        min-height: 100vh;
+    }
+    .ana-sayfa .tanitim-metni { width: 49%; }
+    .ana-sayfa .portre-sahnesi { width: 42%; }
+    .ana-sayfa h1 { font-size: clamp(54px, 5.2vw, 82px); }
+    .ana-sayfa .kart-alti { font-size: clamp(20px, 1.7vw, 26px); text-wrap: balance; }
+    body:not(.site)::before, body:not(.site)::after {
+        content: "";
+        position: fixed;
+        inset-block: 0;
+        width: calc((100% - var(--alan)) / 2);
+        pointer-events: none;
+        z-index: -1;
+        background-image: linear-gradient(var(--yon), #1a0e1930, #21142310 48%, #110e159c),
+                          var(--gece);
+        background-size: 100% 100%, max(200%, 66.67vh) auto;
+        background-repeat: no-repeat;
+        box-shadow: inset 0 0 32px #10091085;
+    }
+    body:not(.site)::before {
+        --yon: to right;
+        left: 0;
+        background-position: center, left min(0px, (100vw - var(--alan)) * .18 - 13.5vh) top;
+    }
+    body:not(.site)::after {
+        --yon: to left;
+        right: 0;
+        background-position: center, right min(0px, (100vw - var(--alan)) * .24 - 11.5vh) top;
+    }
+    body.kontrast::before, body.kontrast::after { opacity: .27; }
+}
+@media (min-width:1150px) and (max-width:1300px) {
+    .ana-sayfa .kart-alti { font-size:19px; padding-inline:12px; }
+    .ana-sayfa .tanitim-metni { padding-block:34px; }
+}
+
+/* Yüksek çözünürlüklü ekranda manzaranın büyük kopyasını kullan. */
+@media (min-width: 1150px) and (min-resolution: 1.5dppx),
+       (min-width: 1150px) and (min-height: 1200px),
+       (min-width: 1720px) {
+    html { --gece: url("gorseller/gece.webp"); }
+}

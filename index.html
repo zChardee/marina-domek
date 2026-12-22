@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" as="image" fetchpriority="high" media="(max-width: 600px)" href="gorseller/el-cep.webp">
+    <link rel="preload" as="image" fetchpriority="high" media="(min-width: 601px)" href="gorseller/el.webp">
+    <script>
+        // Dosyayı çift tıklayarak açtığında yazı tipini doğrudan stil.css yükler.
+        if (location.protocol !== "file:") {
+            const yaziDosyasi = document.createElement("link");
+            yaziDosyasi.rel = "preload";
+            yaziDosyasi.as = "font";
+            yaziDosyasi.href = "yazi/cardo-tr.woff2";
+            yaziDosyasi.crossOrigin = "anonymous";
+            document.head.append(yaziDosyasi);
+        }
+    </script>
+    <meta name="description" content="Fear &amp; Hunger 2: Termina’da Marina Domek’in öyküsü, Vatikan yılları, Prehevil’e dönüşü, yüz işaretleri ve yetimhanenin kat planları.">
+    <title>Marina Domek | Fear &amp; Hunger 2: Termina</title>
+    <link rel="stylesheet" href="stil.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="ayarlar.css">
+    <script>
+        document.documentElement.classList.add("bekle");
+        // Bir dosya açılamasa bile sayfa siyah ekranda kalmasın.
+        window.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("bekle"));
+    </script>
+    <!-- Tarayıcı dosyaları indirirken HTML'yi okumaya devam eder. -->
+    <script defer src="ayarlar.js"></script>
+    <script defer src="ses.js"></script>
+    <script defer src="kesik.js"></script>
+    <script defer src="analitik.js"></script>
+    <script defer src="okuma.js"></script>
+    <script defer src="perde.js" fetchpriority="high"></script>
+    <script defer src="ipucu.js"></script>
+    <!-- Bu çizimler bir bölüm seçildiğinde kullanılır. -->
+    <script defer src="sahneler.js" fetchpriority="low"></script>
+    <script defer src="kart.js" fetchpriority="low"></script>
+    <script defer src="ders.js" fetchpriority="low"></script>
+    <script defer src="muhur.js" fetchpriority="low"></script>
+</head>
+<body class="site">
+    <a class="atlama" href="#okuma" data-ipucu="Sayfa içeriğine gider">İçeriğe geç</a>
+    <header class="oyun-menusu">
+        <div class="menu-govde">
+            <a class="kimlik" href="giris.html" target="sayfa" aria-label="Marina Domek, ana sayfa" data-ipucu="Ana sayfayı açar">
+                <svg class="ay" width="46" height="46" viewBox="0 0 60 60" fill="none" stroke="currentColor" aria-hidden="true">
+                    <circle cx="30" cy="30" r="23" opacity=".55"/>
+                    <path d="M30 1L32 8H28ZM30 59L32 52H28ZM1 30L8 32V28ZM59 30L52 32V28Z" fill="currentColor"/>
+                    <path d="M36 12A19 19 0 1 0 49 33A16 16 0 1 1 36 12Z" fill="currentColor"/>
+                    <path d="M35 16L37 25L44 27L37 29L35 38L33 29L26 27L33 25Z" fill="currentColor"/>
+                    <path d="M9 9L14 14M51 51L46 46M9 51L14 46M46 14L51 9"/>
+                </svg>
+                <span><small>Termina</small>Marina Domek</span>
+            </a>
+            <nav aria-label="Ana menü">
+                <a href="biyografi.html" target="sayfa" data-ipucu="Biyografiyi açar">Biyografi</a>
+                <a href="secim.html" target="sayfa" data-ipucu="Üç dersi karşılaştırır">Dersler</a>
+                <a href="yetimhane.html" target="sayfa" data-ipucu="Kat planlarını açar">Yetimhane</a>
+                <a href="iki-bakis.html" target="sayfa" data-ipucu="Marina ve Samarie’nin hikâyesini açar">Samarie</a>
+                <a href="isaretler.html" target="sayfa" data-ipucu="Yüz işaretlerini gösterir">İşaretler</a>
+            </nav>
+            <div class="araclar">
+                <button class="ses-tusu" aria-label="Sesi kapat" data-ipucu="Sesi kapatır" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path class="dalga" d="M15 8Q19 12 15 16 M18 5Q25 12 18 19"/><path class="carpi" d="M15 9L21 15M21 9L15 15"/></svg><span>Sesi kapat</span></button>
+                <button type="button" id="tema" aria-label="Karanlık mod" aria-pressed="false" data-ipucu="Karanlık modu açar">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <g class="hilal">
+                            <path d="M11 2A10 10 0 1 0 22 14.4 8.4 8.4 0 0 1 11 2Z"/>
+                            <path d="M17 2L18 6 21.5 7 18 8 17 12 16 8 12.5 7 16 6Z"/>
+                        </g>
+                        <g class="gunes">
+                            <circle cx="12" cy="12" r="4.8"/>
+                            <path d="M12 1V4.7M12 19.3V23M1 12H4.7M19.3 12H23M4.4 4.4L6.8 6.8M17.2 17.2L19.6 19.6M4.4 19.6L6.8 17.2M17.2 6.8L19.6 4.4"
+                                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </button>
+                <button type="button" id="ayar-ac" aria-haspopup="dialog" aria-controls="ayarlar" aria-label="Site ayarları" data-ipucu="Ayarları açar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                        <path d="M3 6H7M11 6H21M3 12H14M18 12H21M3 18H5M9 18H21"/>
+                        <circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="7" cy="18" r="2"/>
+                    </svg>
+                    <span>Ayarlar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <aside id="olcum-izni" aria-labelledby="cerez-baslik" hidden>
+        <h2 id="cerez-baslik">Çerez tercihleri</h2>
+        <button type="button" id="cerez-kapat" aria-label="Seçim yapmadan kapat" data-ipucu="Ölçümü açmadan kapatır">
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.6"><path d="M4 4L16 16M4 16L16 4"/></svg>
+        </button>
+        <p>Hangi bölümlerin okunduğunu ölçmek için Google Analytics çerezlerine izin verir misin? Reddetsen de tüm siteyi kullanabilirsin.</p>
+        <div class="cerez-tuslari">
+            <button type="button" id="ret" data-ipucu="Analitik çerezleri reddeder">Reddet</button>
+            <button type="button" id="tercihler" aria-haspopup="dialog" aria-controls="ayarlar" data-ipucu="Çerez tercihlerini açar">Tercihler</button>
+            <button type="button" id="kabul" data-ipucu="Analitik çerezlere izin verir">Kabul et</button>
+        </div>
+    </aside>
+    <main class="okuma-alani" id="okuma" aria-label="Okuma alanı">
+        <iframe src="giris.html" name="sayfa" title="Marina’nın hikâyesi"></iframe>
+    </main>
+    <dialog id="ayarlar" aria-labelledby="ayar-baslik">
+        <div class="ayar-ust">
+            <h2 id="ayar-baslik">Site ayarları</h2>
+            <button type="button" id="ayar-kapat" aria-label="Kapat" data-ipucu="Ayarları kapatır" autofocus>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4L16 16M4 16L16 4"/></svg>
+            </button>
+        </div>
+        <div class="ayar-icerik">
+            <section aria-labelledby="ses-baslik">
+                <h3 id="ses-baslik">Ses</h3>
+                <div class="ayar-satiri">
+                    <label for="muzik-seviye" data-ipucu="Müzik sesini ayarlar">Müzik <small lang="en">Wayward Souls</small></label>
+                    <div class="seviye">
+                        <input type="range" min="0" max="100" step="1" value="35" id="muzik-seviye">
+                        <output for="muzik-seviye">%35</output>
+                    </div>
+                </div>
+                <div class="ayar-satiri">
+                    <label for="efekt-seviye" data-ipucu="Efekt sesini ayarlar">Ses efektleri</label>
+                    <div class="seviye">
+                        <input type="range" min="0" max="100" step="1" value="100" id="efekt-seviye">
+                        <output for="efekt-seviye">%100</output>
+                    </div>
+                </div>
+                <label class="ayar-satiri" data-ipucu="Tüm sesleri kapatır" data-ters-ipucu="Sesi açar">
+                    Tümünü sessize al
+                    <input type="checkbox" role="switch" id="sessiz">
+                </label>
+                <p id="ses-uyari" role="status"></p>
+            </section>
+            <section aria-labelledby="okuma-baslik">
+                <h3 id="okuma-baslik">Okuma ve görünüm</h3>
+                <div class="ayar-satiri">
+                    <span id="boy-baslik">Yazı boyutu</span>
+                    <div role="group" aria-labelledby="boy-baslik" class="boy-secimi">
+                        <button type="button" data-boy="normal" aria-pressed="true" data-ipucu="Normal boyuta getirir">Normal</button>
+                        <button type="button" data-boy="buyuk" aria-pressed="false" data-ipucu="Yazıyı büyütür">Büyük</button>
+                    </div>
+                </div>
+                <label class="ayar-satiri" data-ipucu="İpuçlarını gösterir" data-ters-ipucu="İpuçlarını gizler">
+                    Düğme ipuçları
+                    <input type="checkbox" role="switch" id="ipuclari" checked>
+                </label>
+            </section>
+            <details id="olcum-ayari">
+                <summary data-ipucu="Çerez bilgilerini gösterir" data-ters-ipucu="Çerez bilgilerini gizler">Çerezler ve gizlilik</summary>
+                <div class="cerez-bilgisi">
+                    <p id="cerez-durumu" role="status">Bu sürümde Google Analytics kapalı. Site analitik çerez kullanmıyor.</p>
+                    <div id="cerez-yonetimi" hidden>
+                        <p>İzin verirsen okuduğun bölümün adı ve adresi, tarayıcı bilgileri ve çerez kimliği Google Analytics’e iletilir. Böylece hangi bölümlerin kaç kez açıldığını görebiliriz.</p>
+                        <p>Analitik çerezleri ve seçimini en fazla 180 gün kullanırız. İznini buradan istediğin zaman geri alabilirsin.</p>
+                        <a href="https://policies.google.com/technologies/partner-sites?hl=tr" target="_blank" rel="noopener noreferrer" data-ipucu="Google’ın açıklamasını yeni sekmede açar">Google bu verileri nasıl kullanır?</a>
+                        <div class="cerez-tuslari">
+                            <button type="button" id="olcum-ret" data-ipucu="Analitik çerezleri reddeder">Reddet</button>
+                            <button type="button" id="olcum" data-ipucu="Analitik çerezlere izin verir">Kabul et</button>
+                        </div>
+                    </div>
+                    <p>Ses, görünüm ve ipucu ayarlarını bu tarayıcıda saklarız. Tarayıcından sitenin verilerini temizleyerek kayıtlı tercihlerini silebilirsin.</p>
+                </div>
+            </details>
+            <div class="ayar-alt">
+                <button type="button" id="sifirla" data-ipucu="İlk ayarlara döner">Varsayılana dön</button>
+                <button type="button" id="tamam" data-ipucu="Ayarları kapatır">Tamam</button>
+            </div>
+            <span id="ayar-bildirim" role="status"></span>
+        </div>
+    </dialog>
+
+    <dialog id="perde" closedby="none" aria-label="İki el karanlığı aralıyor" autofocus>
+        <canvas aria-hidden="true"></canvas>
+        <picture hidden>
+            <source media="(max-width: 600px)" srcset="gorseller/el-cep.webp">
+            <img fetchpriority="high" src="gorseller/el.webp" alt="">
+        </picture>
+    <button class="ses-tusu" aria-label="Sesi kapat" data-ipucu="Sesi kapatır" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path class="dalga" d="M15 8Q19 12 15 16 M18 5Q25 12 18 19"/><path class="carpi" d="M15 9L21 15M21 9L15 15"/></svg><span>Sesi kapat</span></button></dialog>
+    <canvas id="bolum-resmi" aria-hidden="true" hidden></canvas>
+    <img id="tahta" fetchpriority="low" src="gorseller/tahta-orta.webp" alt="" hidden>
+    <audio id="muzik" loop preload="none" src="wayward-souls.m4a"></audio>
+    <audio id="efekt" preload="none"></audio>
+</body>
+</html>

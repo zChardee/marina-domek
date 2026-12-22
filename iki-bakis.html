@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script>
+            if (window === parent) location.replace("index.html#/iki-bakis.html" + location.hash);
+        </script>
+        <title>Marina ve Samarie | Marina Domek</title>
+        <link rel="stylesheet" href="stil.css">
+    <link rel="stylesheet" href="kenarlar.css">
+    </head>
+    <body class="arsiv">
+        <nav class="iz" aria-label="Sayfa yolu">
+            <a href="giris.html" data-ipucu="Ana sayfayı açar">Ana sayfa</a>
+            <span aria-current="page">Samarie</span>
+        </nav>
+        <main>
+            <h1>Marina ve Samarie</h1>
+            <p>Samarie, Marina’nın kitap okurken nasıl uyuyakaldığını bile biliyor. Marina ise karşısında duran kızın yüzünü bir türlü çıkaramıyor.</p>
+            <p>Üç anıyı da okumak için bir portre seç. İkinci portreyi açarsan ikisinin anlattıklarını karşılaştırabilirsin.</p>
+            <div class="anilar">
+                <button type="button" aria-expanded="false" aria-controls="marina-1 marina-2 marina-3" data-ipucu="Marina’nın üç anlatımını açar" data-ters-ipucu="Marina’nın üç anlatımını kapatır">
+                    <span><img src="gorseller/marina-portre.webp" alt="" width="144" height="144"></span>
+                    Marina<small>Anlatımları aç</small>
+                </button>
+                <button type="button" aria-expanded="false" aria-controls="samarie-1 samarie-2 samarie-3" data-ipucu="Samarie’nin üç anlatımını açar" data-ters-ipucu="Samarie’nin üç anlatımını kapatır">
+                    <span><img src="gorseller/face_samarie.webp" alt="" width="115"></span>
+                    Samarie<small>Anlatımları aç</small>
+                </button>
+            </div>
+            <section>
+                <h2 id="konu-1" tabindex="-1">Vatikan’da hiç konuşmuşlar mıydı?</h2>
+                <details id="marina-1">
+                    <summary data-ipucu="Açıklamayı açar" data-ters-ipucu="Açıklamayı kapatır">Marina’nın gözünden</summary>
+                    <p>Samarie koridorlardan, derslerden, Marina’nın sabahları nasıl hazırlandığından söz eder. Marina bütün bunları dinlerken ikisinin oturup bir kez olsun konuştuğunu hatırlayamaz.</p>
+                </details>
+                <details id="samarie-1">
+                    <summary data-ipucu="Açıklamayı açar" data-ters-ipucu="Açıklamayı kapatır">Samarie’nin gözünden</summary>
+                    <p>Marina’yı defalarca görmüş, düşüncelerini bile duymuştur. Kitap okurken nasıl uyuyakaldığını hatırlar. Ona göre böyle ayrıntılar, aralarındaki yakınlığın kanıtıdır.</p>
+                </details>
+            </section>
+            <section>
+                <h2 id="konu-2" tabindex="-1">Marina Prehevil’e kimi aramaya geldi?</h2>
+                <details id="marina-2">
+                    <summary data-ipucu="Açıklamayı açar" data-ters-ipucu="Açıklamayı kapatır">Marina’nın gözünden</summary>
+                    <p>Annesinin ölüm haberini aldıktan sonra eve telefon eder. Babasına bir türlü ulaşamayınca ne olduğunu öğrenmek için yola çıkar. Samarie’ye de şehre ailesi için döndüğünü söyler.</p>
+                </details>
+                <details id="samarie-2">
+                    <summary data-ipucu="Açıklamayı açar" data-ters-ipucu="Açıklamayı kapatır">Samarie’nin gözünden</summary>
+                    <p>Marina’yı karşısında görünce kendisini bulmak için bunca yolu geldiğini sanır. Marina ailesini görmek için döndüğünü söyleyince Samarie’nin beklediği kavuşma bir anda sorgulamaya dönüşür.</p>
+                </details>
+            </section>
+            <section>
+                <h2 id="konu-3" tabindex="-1">Samarie neden Domek’i öldürdü?</h2>
+                <details id="marina-3">
+                    <summary data-ipucu="Açıklamayı açar" data-ters-ipucu="Açıklamayı kapatır">Marina’nın gözünden</summary>
+                    <p>Babasına kızdığı çok olmuştur. Yine de Samarie’nin onu öldürdüğünü duyunca öfkelenir. Samarie’nin düşüncelerini okuyabilmesi, ona Marina adına böyle bir karar verme hakkı vermez.</p>
+                </details>
+                <details id="samarie-3">
+                    <summary data-ipucu="Açıklamayı açar" data-ters-ipucu="Açıklamayı kapatır">Samarie’nin gözünden</summary>
+                    <p>Marina’nın babasına duyduğu öfkeyi bilir. Domek ortadan kalkınca ikisinin de rahatlayacağını düşünür. Yaptığını anlattığında Marina’nın kendisine yaklaşmasını bekler. Karşısında bulduğu tepkiyse öfkedir.</p>
+                </details>
+            </section>
+            <section>
+                <h2 id="konu-4" tabindex="-1">Dysmorphia ile karşılaşma</h2>
+                <p>Kiliseye ne zaman ve kiminle gittiğin, bu yüzleşmenin nasıl biteceğini etkiler. Samarie dönüşürse savaş ekranında onu <em>Dysmorphia</em> adıyla görürsün. Solda, sırtı bize dönük olan kişi Marina’dır.</p>
+                <figure class="oyun-karesi">
+                    <a href="gorseller/marina-yuzlesme.jpg" target="_blank" rel="noopener" data-ipucu="Görseli büyütür">
+                    <img src="gorseller/marina-yuzlesme.jpg" width="816" height="624" loading="lazy" decoding="async" alt="Marina solda, karşısında Dysmorphia. Altta saldırı ve beceri komutları görünüyor.">
+                    </a>
+                    <figcaption>Marina ile Dysmorphia, Rher’in boyutunda.</figcaption>
+                </figure>
+            </section>
+        </main>
+        <footer>Fear &amp; Hunger 2: Termina · Oyun ve çizimler · Miro Haverinen</footer>
+        <script src="gecis.js"></script>
+        <script src="ipucu.js"></script>
+    </body>
+</html>

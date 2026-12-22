@@ -1,0 +1,43 @@
+Marina Domek • Ses efektleri
+
+Bu sürümde duyulan efektler OpenGameArt'ta CC0 olarak yayımlanan dört
+kaynaktan alındı. Aşağıdaki lisans bilgisi yalnızca bu seslerle ilgilidir.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Açılış ve aynalar • Kumaş
+OwlishMedia — 202 More Sound Effects
+https://opengameart.org/content/202-more-sound-effects
+Cloth_03.wav, Cloth_04.wav, Cloth_05.wav, Cloth_07.wav
+
+Aynalar ve ders kartları • Metal tınısı
+BMacZero — Metal Impact Sounds
+https://opengameart.org/content/metal-impact-sounds
+clink1_0.wav
+
+Yetimhane • Tahta döşemede yedi adım
+mikeask — Steps in wood floor
+https://opengameart.org/content/steps-in-wood-floor
+steps in wood floor.wav
+
+Biyografi ve ders kartları • Kâğıt ve mühür
+Luckius — Various Paper Sound Effects
+https://opengameart.org/content/various-paper-sound-effects
+paper_sound_-_1.mp3, paper_sound_-_2.mp3, paper_ripped_-_1.mp3
+
+Düzenleme
+Kayıtları sahnelere göre kestim. Bazı kesitlerin oynatma hızını değiştirdim,
+bas ve tiz uçlarını yumuşattım. Her adımı kendi ayak izine hizaladım.
+Uzaklaşan adımların sesini azalttım. Her sahneyi ses klasöründe ayrı bir M4A dosyasına kaydettim.
+Site ses efektlerini bu yerel dosyalardan çalar.
+
+Marina ve Samarie kartında kumaş hışırtısından hemen sonra aynaların
+iki kısa tınısı duyulur. Camda çatlaklar belirirken yırtılan kâğıtla
+tiz bir metal sesini birlikte duyarsın.
+
+Ders kartları açılırken kısa sayfa sesleri sırayla soldan, ortadan ve
+sağdan gelir. Son kartın ardından tek bir hafif metal sesi duyulur.
+
+Arka plan müziği
+Wayward Souls · Fear & Hunger 2: Termina
+Müzik, internet sürümü için stereo AAC biçiminde 96 kbit/sn ile yeniden kodlandı.
+Yukarıdaki CC0 lisansı yalnızca ses efektleri için geçerlidir.

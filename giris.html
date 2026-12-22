@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>if (window === parent) location.replace("index.html#/giris.html" + location.hash);</script>
+    <title>Marina Domek | Fear &amp; Hunger 2: Termina</title>
+    <link rel="stylesheet" href="stil.css">
+    <link rel="stylesheet" href="kenarlar.css">
+    <link rel="stylesheet" href="anasayfa.css">
+</head>
+<body class="ana-sayfa">
+    <main>
+        <section class="tanitim">
+            <div class="manzara" aria-hidden="true"></div>
+            <div class="portre-sahnesi">
+                <div class="bakis">
+                    <div class="hale" aria-hidden="true">
+                        <div class="ay-diski"></div>
+                        <div class="yorunge"></div>
+                        <div class="takvim">
+                            <svg viewBox="0 0 400 400" fill="none">
+                                <defs>
+                                    <linearGradient id="pirinc" x1="0" y1="0" x2="1" y2=".6">
+                                        <stop stop-color="#885632"/>
+                                        <stop offset=".26" stop-color="#fce2a2"/>
+                                        <stop offset=".5" stop-color="#bc8748"/>
+                                        <stop offset=".76" stop-color="#fff3cd"/>
+                                        <stop offset="1" stop-color="#9a6636"/>
+                                    </linearGradient>
+                                    <!-- Ayın evreleri, üstte dolunay. -->
+                                    <g id="hilal">
+                                        <circle cx="200" cy="21" r="10" fill="#302329" stroke="url(#pirinc)" stroke-width="1.6"/>
+                                        <path d="M202 14a7.3 7.3 0 1 0 0 14q-7-7 0-14" fill="#ffe1a0"/>
+                                    </g>
+                                    <g id="yildiz" fill="url(#pirinc)" stroke="#654124" stroke-width=".7">
+                                        <path d="M200 1L204 17 216 21 204 25 200 41 196 25 184 21 196 17Z"/>
+                                    </g>
+                                </defs>
+                                <circle cx="200" cy="200" r="184" stroke="#382325" stroke-opacity=".58" stroke-width="12"/>
+                                <g stroke="url(#pirinc)">
+                                    <circle cx="200" cy="200" r="190" stroke-width="2.4"/>
+                                    <circle cx="200" cy="200" r="185" stroke-width="6" pathLength="120" stroke-dasharray=".1 .9"/>
+                                    <circle cx="200" cy="200" r="178" stroke-width="1.6"/>
+                                    <circle cx="200" cy="200" r="169" stroke-width=".8"/>
+                                    <circle cx="200" cy="200" r="174" pathLength="24" stroke-dasharray=".06 .94" stroke-width="5"/>
+                                </g>
+                                <use href="#yildiz"/>
+                                <use href="#yildiz" transform="rotate(90 200 200)"/>
+                                <use href="#yildiz" transform="rotate(180 200 200)"/>
+                                <use href="#yildiz" transform="rotate(270 200 200)"/>
+                                <circle cx="200" cy="21" r="7" stroke="#523123" fill="#fff1cd"/>
+                                <use href="#hilal" transform="rotate(-45 200 200)"/>
+                                <use href="#hilal" transform="translate(400 0) scale(-1 1) rotate(-45 200 200)"/>
+                                <circle cx="200" cy="379" r="7" stroke="#d8ae6b" fill="#241825"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <img id="portre" src="gorseller/marina-portre.webp" fetchpriority="high" width="180" height="180" draggable="false" alt="Marina’nın oyun menüsündeki portresi">
+                    <div class="toz" aria-hidden="true"></div>
+                </div>
+                <button type="button" id="tutulma" data-ipucu="Tutulmayı oynatır" aria-label="Tutulmayı oynat">
+                    <svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" aria-hidden="true">
+                        <circle cx="16" cy="16" r="11"/>
+                        <path d="M17 5a11 11 0 0 0 0 22A12 12 0 0 1 17 5Z" fill="currentColor"/>
+                        <path d="M16 1v6m0 18v6M1 16h6m18 0h6M5 5l4 4m14 14 4 4M5 27l4-4M23 9l4-4"/>
+                        <path d="M14 11l7 5-7 5Z" fill="currentColor" stroke="none"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="tanitim-metni">
+                <p class="ust">Fear &amp; Hunger 2: Termina</p>
+                <h1>Marina Domek</h1>
+                <p>Marina, Vatikan’a gittiğinden beri babasından tek satır haber almamıştı. Gelen ilk mektupta annesinin öldüğünü öğrendi.</p>
+                <p>Babasının o soğuk satırlarını okuyunca bir de sesini duymak istedi. Santral Prehevil’e bağlanamayınca trene bindi.</p>
+                <div class="giris-dugmeleri">
+                    <a class="menu-tusu" data-sahne href="biyografi.html" data-ipucu="Biyografiyi açar"><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 6C9 4 6 3 2 4V19C6 18 9 19 12 21C15 19 18 18 22 19V4C18 3 15 4 12 6V21 M5 8L9 9 M5 12L9 13 M19 8L15 9 M19 12L15 13"/></svg>Biyografiyi oku</a>
+                    <a id="acilisi-izle" href="index.html" target="_top" data-ipucu="Açılışı oynatır"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4L20 12L6 20Z"/></svg>Açılışı izle</a>
+                </div>
+            </div>
+        </section>
+
+        <nav class="kesif" aria-label="Marina’nın hikâyesinden üç bölüm">
+            <a href="secim.html" data-sahne data-ipucu="Üç dersin başlangıçta ne kazandırdığını gör">
+                <span class="kart-alti">Kendi Marina’nı seç</span>
+            </a>
+            <a href="yetimhane.html" data-sahne data-ipucu="Kat planlarını ve odalardaki olayları incele">
+                <span class="kart-alti">Yetimhaneye gir</span>
+            </a>
+            <a href="iki-bakis.html" data-sahne id="karsilasma" data-ipucu="Aynı anları iki kişinin gözünden oku">
+                <span class="kart-alti">Marina ve Samarie</span>
+            </a>
+        </nav>
+        <section class="isaretler">
+            <h2>Yüz işaretleri</h2>
+            <p>Marina’nın yüzünde tek bir işarete yer var. Bir portre seçerek işaretin geçtiği kitabı ve bütün etkilerini görebilirsin.</p>
+            <div class="galeri">
+                <a data-sahne href="isaretler.html#gro-goroth" data-ipucu="Gro-goroth işaretinin kitabını ve etkisini göster."><figure><img loading="lazy" data-src="gorseller/gro-goroth.webp" alt="" width="90" height="90"><figcaption>Gro-goroth<small>Saldırı +4</small></figcaption></figure></a>
+                <a data-sahne href="isaretler.html#sylvian" data-ipucu="Sylvian işaretinin kitabını ve etkisini göster."><figure><img loading="lazy" data-src="gorseller/sylvian.webp" alt="" width="90" height="90"><figcaption>Sylvian<small>Büyü savunması +3</small></figcaption></figure></a>
+                <a data-sahne href="isaretler.html#alll-mer" data-ipucu="Alll-mer işaretinin kitabını ve etkisini göster."><figure><img loading="lazy" data-src="gorseller/alll-mer.webp" alt="" width="90" height="90"><figcaption>Alll-mer<small>Savunma +3</small></figcaption></figure></a>
+                <a data-sahne href="isaretler.html#rher" data-ipucu="Rher işaretinin kitabını ve etkisini göster."><figure><img loading="lazy" data-src="gorseller/rher.webp" alt="" width="90" height="90"><figcaption>Rher<small>Mind +25</small></figcaption></figure></a>
+                <a data-sahne href="isaretler.html#vinushka" data-ipucu="Vinushka işaretinin kitabını ve etkisini göster."><figure><img loading="lazy" data-src="gorseller/vinushka.webp" alt="" width="90" height="90"><figcaption>Vinushka<small>Büyü saldırısı +4</small></figcaption></figure></a>
+                <a data-sahne href="isaretler.html#korku-aclik" data-ipucu="Korku ve Açlık Tanrısı işaretinin kitabını ve etkisini göster."><figure><img loading="lazy" data-src="gorseller/korku-aclik.webp" alt="" width="90" height="90"><figcaption>Korku ve Açlık<small>Çeviklik +5</small></figcaption></figure></a>
+            </div>
+        </section>
+
+        <section class="tren">
+            <h2>Levi’nin gözünden Marina</h2>
+            <p>Levi’yle oynarken trende Marina’ya saldırmayı seçersen Marina iki elini kaldırır. Tam bir şey söyleyecekken diyalog kutusu açılır. İçinde yalnızca üç nokta vardır.</p>
+            <div class="savas-kareleri">
+                <figure class="rakip-cizimi">
+                    <img data-src="gorseller/marina-rakip.webp" width="192" height="274" loading="lazy" alt="Marina açık renk gömleği ve uzun eteğiyle iki kolunu kaldırmış.">
+                    <figcaption>Rakip olarak Marina</figcaption>
+                </figure>
+                <figure class="oyun-karesi">
+                <a href="gorseller/marina-muharebe.jpg" target="_blank" rel="noopener" data-ipucu="Görseli büyütür">
+                    <img data-src="gorseller/marina-muharebe.jpg" width="816" height="624" loading="lazy" decoding="async" alt="Tren kompartımanında Levi karşısındaki Marina’ya bakıyor.">
+                </a>
+                <figcaption>Levi’nin gözünden savaşın ilk anı</figcaption>
+            </figure>
+            </div>
+            <details class="yolcular">
+                <summary data-ipucu="Yolcuları gösterir" data-ters-ipucu="Yolcuları gizler">Aynı trende kimler var?</summary>
+                <dl class="yolcu-listesi">
+                    <div>
+                        <dt><img loading="lazy" data-src="gorseller/face_abella.webp" width="59" height="64" alt="">Abella<small>Tamirci</small></dt>
+                        <dd>Bozulan makineleri onarır, elektronik kilitleri açar.</dd>
+                    </div>
+                    <div>
+                        <dt><img loading="lazy" data-src="gorseller/face_olivia.webp" width="59" height="64" alt="">Olivia<small>Botanikçi</small></dt>
+                        <dd>Kız kardeşi Reila’yı arıyor. Şifalı otları ilk bakışta tanıyor.</dd>
+                    </div>
+                    <div>
+                        <dt><img loading="lazy" data-src="gorseller/face_karin.webp" width="59" height="64" alt="">Karin<small>Gazeteci</small></dt>
+                        <dd>Savaşı belgelemek için fotoğraf makinesiyle yola çıktı.</dd>
+                    </div>
+                    <div>
+                        <dt><img loading="lazy" data-src="gorseller/face_levi.webp" width="59" height="64" alt="">Levi<small>Eski asker</small></dt>
+                        <dd>Çocuk yaşta cepheye gitti. Şimdi doğduğu şehre dönüyor.</dd>
+                    </div>
+                </dl>
+            </details>
+        </section>
+    </main>
+    <footer><p>Oyun ve çizimler · Miro Haverinen · <a href="https://fearandhunger.wiki.gg/wiki/Marina" target="_blank" rel="noopener" data-ipucu="Kaynağı açar">Marina’nın wiki sayfası</a></p></footer>
+    <script src="gecis.js"></script>
+    <script src="tutulma.js"></script>
+    <script src="ipucu.js"></script>
+</body>
+</html>
