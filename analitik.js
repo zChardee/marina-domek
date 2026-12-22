@@ -1,4 +1,4 @@
-const OLCUM_KIMLIGI = ""; // Kendi GA4 ölçüm kimliğini tırnakların içine yaz.
+const OLCUM_KIMLIGI = "G-JMRFCGG83S"; // Marina Domek web akışı
 
 // Analytics sadece ana pencerede kurulur. Bölümler ayrı etiket yüklemez.
 const olcumHazir = /^G-[A-Z0-9]+$/.test(OLCUM_KIMLIGI)
