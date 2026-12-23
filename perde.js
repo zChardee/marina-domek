@@ -97,7 +97,9 @@ function kat(x,y,aci,uzunluk,genislik,gerilim) {
 }
 
 // Bütün süreler saniye. Sağ ve sol kanat aynı hareketi paylaşır.
-const beyazBasla = 4.25;
+// ?acilis=perde bağlantısında ellerin arasından doğrudan sayfa görünür.
+const isiksiz = new URLSearchParams(location.search).get("acilis") === "perde";
+const perdeSuresi = 4.25;
 const isikSuresi = 720; // milisaniye
 function gerilme(t) {
     // Hafif bir gölge önce tutulan noktayı belli eder, sonra kumaş gerilir.
@@ -189,9 +191,10 @@ function perdeKaresi(t, ustSinir) {
         firca.fillStyle = "black";
         firca.fillRect(0,0,w+1,h+1);
     } else firca.clearRect(0,0,w+1,h+1);
-    if (t < .28 || t >= 4.25) return;
+    if (t < .28 || t >= perdeSuresi) return;
     kanadiCiz(t,w,h,1);
     kanadiCiz(t,w,h,-1);
+    if (isiksiz) return;
     const isik=Math.sin(Math.PI*ilerle(t,1.19,1.86));
     if(isik>0){
         const g=firca.createLinearGradient(0,h*.12,0,h*.88);
@@ -212,6 +215,7 @@ function acilisiBitir(){
     }
     perde.style.backgroundColor="";
     perde.querySelector(".ses-tusu").style.opacity="";
+    perde.querySelector(".ses-tusu").style.visibility = "";
     yuzey.width=1;
 }
 async function acilisiOynat(){
@@ -230,18 +234,22 @@ async function acilisiOynat(){
         }
         let sonKare = 0, yavasKare = 0;
         const sesDugmesi = perde.querySelector(".ses-tusu");
-        await sahneyiOynat(beyazBasla, "acilis", t => {
+        // Işıksız sürümde menü görünmeden önce geçici ses düğmesini gizle.
+        const tusBitis = isiksiz ? 2.32 : perdeSuresi;
+        await sahneyiOynat(perdeSuresi, "acilis", t => {
             // Üç kare üst üste gecikirse ekran pikseli başına tek piksel çiz.
             // Hareket, süre ve çizimin ekrandaki boyutu aynı kalır.
             if (yavasKare < 3) yavasKare = t - sonKare > .045 ? yavasKare + 1 : 0;
             sonKare = t;
             perdeKaresi(t, yavasKare < 3 ? 1.5 : 1);
-            if (t === 0) perde.style.backgroundColor = "white";
-            sesDugmesi.style.opacity = 1-ilerle(t,3.98,beyazBasla);
+            if (t === 0) perde.style.backgroundColor = isiksiz ? "transparent" : "white";
+            sesDugmesi.style.opacity = 1-ilerle(t,tusBitis-.27,tusBitis);
+            if (isiksiz && t >= tusBitis) sesDugmesi.style.visibility = "hidden";
         });
         // Çizimi bırak. Yavaş bir kare ışığın süresinden çalmasın.
         yuzey.width = 1;
         aktif.contentWindow.postMessage("perde-acildi", "*");
+        if (isiksiz) return;
         // Menü ve içerik aynı beyaz katmanın arkasından birlikte görünür.
         const isik = perde.animate([{opacity:1}, {opacity:0}], {
             duration: isikSuresi, easing: "ease-in-out", fill: "forwards"
