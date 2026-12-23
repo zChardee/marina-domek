@@ -8,6 +8,8 @@
 }
 
 :root {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     --odak: #ffdb8d;
     --zemin: #121114;
     --kagit: #221e21;
@@ -47,6 +49,9 @@ footer, .gecis { border-top: 1px solid var(--cizgi); margin-top: 28px; padding-t
 
 /* Oyun komutları ve klavye odağı */
 .menu-tusu, .yollar a, button, summary {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
     position: relative;
     display: inline-block;
     border: 1px solid #917655;

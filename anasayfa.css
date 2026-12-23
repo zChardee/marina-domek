@@ -106,6 +106,7 @@
     object-fit:contain;
     object-position:bottom;
     filter:sepia(.14) contrast(1.09) drop-shadow(0 3px 11px #1a0d18a1);
+    -webkit-mask-image:linear-gradient(black 69%,transparent 100%);
     mask-image:linear-gradient(black 69%,transparent 100%);
     transform:translateZ(68px) scale(.925);
 }
@@ -377,7 +378,11 @@
     .hale { width:184px; }
     #tutulma { right:5%; bottom:22%; }
     .toz { width:226px; margin:auto; }
-    #portre { width:191px; mask-image:linear-gradient(black 68%,transparent 91%); }
+    #portre {
+        width:191px;
+        -webkit-mask-image:linear-gradient(black 68%,transparent 91%);
+        mask-image:linear-gradient(black 68%,transparent 91%);
+    }
     .tanitim-metni { width:var(--sayfa); margin-top:0; padding:0 0 21px; }
     .ust { font-size:12px; letter-spacing:.14em; }
     .ust::before { width:24px; }
@@ -391,6 +396,7 @@
     .kesif a:nth-child(3)::before {
         width:52%; background-size:57% auto,55% auto,cover;
         background-position:0 0,99% 0,center;
+        -webkit-mask-image:linear-gradient(black 53%,transparent);
         mask-image:linear-gradient(black 53%,transparent);
     }
     .kesif a::before { width:60%; }

@@ -13,6 +13,36 @@ for (const cetvel of [muzikSeviye, efektSeviye]) {
     cetvel.value = oku(cetvel.id, cetvel.defaultValue);
 }
 
+// Bazı iPhone'larda ses etiketinin volume değeri değişmez.
+// Bu durumda iki sesin seviyesini ilk dokunuştan sonra ayrı ayrı ayarla.
+muzik.volume = 0;
+const SesMotoru = window.AudioContext || window.webkitAudioContext;
+const sesMikseriGerekli = muzik.volume !== 0 && !!SesMotoru?.prototype.createMediaElementSource;
+let mikser, muzikKazanci, efektKazanci;
+function kanalOlustur(ses) {
+    const kanal = mikser.createGain();
+    kanal.gain.value = 0;
+    mikser.createMediaElementSource(ses).connect(kanal);
+    kanal.connect(mikser.destination);
+    return kanal;
+}
+function muzikDuzeyi(deger) {
+    if (muzikKazanci) muzikKazanci.gain.value = deger;
+    else muzik.volume = deger;
+}
+function mikseriAc() {
+    if (!sesMikseriGerekli || sustur.checked || mikser?.state === "running") return;
+    if (!mikser) {
+        mikser = new SesMotoru();
+        muzikKazanci = kanalOlustur(muzik);
+        efektKazanci = kanalOlustur(efekt);
+    }
+    if (mikser.state !== "running") mikser.resume().catch(() => {
+        izinBekliyor = true;
+        tuslariYaz();
+    });
+}
+
 function tuslariYaz() {
     const kapali = sustur.checked || izinBekliyor;
     for (const tus of sesTuslari) {
@@ -29,11 +59,11 @@ function tuslariYaz() {
 // Yeni bir seviye seçilince eski geçişi durdurup o anki sesten devam et.
 function muzikGecisi(hedef, sure) {
     cancelAnimationFrame(gecisKaresi);
-    const ilk = muzik.volume;
+    const ilk = muzikKazanci ? muzikKazanci.gain.value : muzik.volume;
     const basla = performance.now();
     function adim(simdi) {
         const oran = Math.min(1, Math.max(0, (simdi-basla)/sure));
-        muzik.volume = ilk + (hedef-ilk)*oran;
+        muzikDuzeyi(ilk + (hedef-ilk)*oran);
         if (oran < 1) gecisKaresi = requestAnimationFrame(adim);
         else if (hedef === 0) muzik.pause();
     }
@@ -45,13 +75,14 @@ function muzigiAyarla() {
         if (document.hidden) {
             cancelAnimationFrame(gecisKaresi);
             muzik.pause();
-            muzik.volume = 0;
+            muzikDuzeyi(0);
         } else muzikGecisi(0, 240);
         return;
     }
+    if (sesMikseriGerekli && !mikser) return;
     if (!muzik.paused) return muzikGecisi(hedef, 110);
     cancelAnimationFrame(gecisKaresi);
-    muzik.volume = 0;
+    muzikDuzeyi(0);
     muzik.play().then(() => {
         izinBekliyor = false;
         muzikHatasi = false;
@@ -67,7 +98,7 @@ function muzigiAyarla() {
 
 // Her sahne kendi küçük kaydını kullanır. Sesi kapalıyken dosya indirmeyiz.
 function sesiBaslat() {
-    if (sustur.checked || izinBekliyor || !efekt.volume || !sahneAdi || document.hidden) return;
+    if (sustur.checked || izinBekliyor || !efektSeviye.valueAsNumber || !sahneAdi || document.hidden) return;
     const dosya = "ses/" + sahneAdi + ".m4a";
     if (efekt.getAttribute("src") !== dosya) efekt.src = dosya;
     efekt.currentTime = saniye;
@@ -97,18 +128,21 @@ function sesiBitir() {
 }
 
 function sesiUygula() {
+    if (sesMikseriGerekli && !mikser && !sustur.checked) izinBekliyor = true;
     for (const cetvel of [muzikSeviye, efektSeviye]) {
         cetvel.nextElementSibling.value = "%" + cetvel.value;
         cetvel.style.setProperty("--doluluk", cetvel.value + "%");
         cetvel.setAttribute("aria-valuetext", "Yüzde " + cetvel.value);
     }
-    efekt.volume = efektSeviye.valueAsNumber / 100;
-    if (sustur.checked || !efekt.volume) efekt.pause();
+    if (efektKazanci) efektKazanci.gain.value = efektSeviye.valueAsNumber / 100;
+    else if (!sesMikseriGerekli) efekt.volume = efektSeviye.valueAsNumber / 100;
+    if (sustur.checked || !efektSeviye.valueAsNumber) efekt.pause();
     else if (efekt.paused) sesiBaslat();
     muzigiAyarla();
     tuslariYaz();
 }
 function sesiKaydet() {
+    mikseriAc();
     izinBekliyor = false;
     kaydet("sessiz", sustur.checked ? "evet" : "hayir");
     kaydet(muzikSeviye.id, muzikSeviye.value);
@@ -141,7 +175,9 @@ for (const tus of sesTuslari) {
 
 // Otomatik çalma engellenirse ilk kullanıcı etkileşiminde yeniden dene.
 function sesIzni(olay) {
-    if (!izinBekliyor || sustur.checked || olay.target?.closest?.(".ses-tusu")) return;
+    if (sustur.checked || olay.target?.closest?.(".ses-tusu")) return;
+    mikseriAc();
+    if (!izinBekliyor) return;
     izinBekliyor = false;
     sesiUygula();
 }
@@ -187,13 +223,4 @@ function sahneyiOynat(sure, ses, ciz) {
         document.addEventListener("visibilitychange", sekmeDegisti);
         kare = requestAnimationFrame(adim);
     });
-}
-
-// Yeni sayfa görünmeye başladığı anda kısa bir hareketle yerine oturur.
-function sayfayiBelirt(cerceve) {
-    if (!cerceve.animate) return;
-    cerceve.animate([
-        { opacity:.58, transform:"translateY(12px)" },
-        { opacity:1, transform:"none" }
-    ], {duration:720, easing:"cubic-bezier(.22,.7,.2,1)"});
 }

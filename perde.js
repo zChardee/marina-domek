@@ -97,8 +97,8 @@ function kat(x,y,aci,uzunluk,genislik,gerilim) {
 }
 
 // Bütün süreler saniye. Sağ ve sol kanat aynı hareketi paylaşır.
-const beyazBasla = 4.32;
-const acilisSuresi = beyazBasla + .40;
+const beyazBasla = 4.25;
+const isikSuresi = 720; // milisaniye
 function gerilme(t) {
     // Hafif bir gölge önce tutulan noktayı belli eder, sonra kumaş gerilir.
     return .28*ilerle(t,1.31,1.92) + .72*ilerle(t,1.62,2.98);
@@ -206,7 +206,6 @@ function perdeKaresi(t, ustSinir) {
 function acilisiBitir(){
     sesiBitir();
     perde.close();
-    aktif.contentWindow.postMessage("perde-acildi", "*");
     if (document.activeElement === document.body) {
         document.body.tabIndex = -1;
         document.body.focus({preventScroll:true});
@@ -221,32 +220,34 @@ async function acilisiOynat(){
     // Ses düğmesine ancak Tab ile gelindiğinde ipucu gösterilsin.
     perde.focus({preventScroll:true});
     try{
-        await el.decode();
+        // Ekran dönerken picture başka bir dosyaya geçerse yeni resmi bekle.
+        try { await el.decode(); }
+        catch { if (!el.complete || !el.naturalWidth) await el.decode(); }
         if(!perde.open)return;
         if (kol.dataset.resim !== el.currentSrc) {
             koluHazirla();
             kol.dataset.resim = el.currentSrc;
         }
-        let sayfaGorundu = false;
         let sonKare = 0, yavasKare = 0;
         const sesDugmesi = perde.querySelector(".ses-tusu");
-        await sahneyiOynat(acilisSuresi, "acilis", t => {
+        await sahneyiOynat(beyazBasla, "acilis", t => {
             // Üç kare üst üste gecikirse ekran pikseli başına tek piksel çiz.
             // Hareket, süre ve çizimin ekrandaki boyutu aynı kalır.
             if (yavasKare < 3) yavasKare = t - sonKare > .045 ? yavasKare + 1 : 0;
             sonKare = t;
             perdeKaresi(t, yavasKare < 3 ? 1.5 : 1);
             if (t === 0) perde.style.backgroundColor = "white";
-            if (t >= beyazBasla && !sayfaGorundu) {
-                sayfaGorundu = true;
-                sayfayiBelirt(aktif);
-            }
-            // Işık çekilirken iki ses düğmesi üst üste görünmesin.
-            if (sayfaGorundu) {
-                sesDugmesi.style.opacity = 1-ilerle(t,beyazBasla,acilisSuresi-.15);
-                perde.style.backgroundColor="rgba(255,255,255,"+(1-ilerle(t,beyazBasla,acilisSuresi))+")";
-            }
+            sesDugmesi.style.opacity = 1-ilerle(t,3.98,beyazBasla);
         });
+        // Çizimi bırak. Yavaş bir kare ışığın süresinden çalmasın.
+        yuzey.width = 1;
+        aktif.contentWindow.postMessage("perde-acildi", "*");
+        // Menü ve içerik aynı beyaz katmanın arkasından birlikte görünür.
+        const isik = perde.animate([{opacity:1}, {opacity:0}], {
+            duration: isikSuresi, easing: "ease-in-out", fill: "forwards"
+        });
+        await isik.finished;
+        isik.cancel();
     } catch (sorun) {
         console.warn("Açılış çizilemedi.", sorun);
     } finally { acilisiBitir(); }

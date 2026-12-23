@@ -317,7 +317,11 @@ if (resimler.length && window.HTMLDialogElement) {
 // İlk dokunuş ana sayfanın içindeyse müziğe de bildir.
 if (window !== parent) {
     for (const tur of ["click", "keydown"]) {
-        document.addEventListener(tur, () => parent.postMessage("ses-izni", "*"), {once:true});
+        document.addEventListener(tur, olay => {
+            // Safari ses iznini dokunma olayı devam ederken kontrol eder.
+            if (window.frameElement && typeof parent.sesIzni === "function") parent.sesIzni(olay);
+            else parent.postMessage("ses-izni", "*");
+        }, {once:true});
     }
 }
 
